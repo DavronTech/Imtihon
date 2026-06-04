@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotni tahrirlash</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Django form.as_p ichidagi elementlarni avtomatik render qilish uchun stillar */
+        form p {
+            margin-bottom: 1.25rem;
+        }
+        form p label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151; /* gray-700 */
+            margin-bottom: 0.375rem;
+        }
+        form p input, form p select, form p textarea {
+            width: 100%;
+            border-radius: 0.75rem; /* rounded-xl */
+            border: 1px solid #e5e7eb; /* gray-200 */
+            padding: 0.625rem 1rem;
+            font-size: 0.875rem;
+            color: #030712; /* gray-950 */
+            outline: none;
+            transition: all 0.2s;
+        }
+        form p input:focus, form p select:focus, form p textarea:focus {
+            border-color: #4f46e5; /* indigo-600 */
+            box-shadow: 0 0 0 2px #e0e7ff; /* indigo-100 ring */
+        }
+        /* checkbox (is_active) uchun maxsus o'lcham */
+        form p input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.5rem;
+            display: inline-block;
+            cursor: pointer;
+        }
+        /* Rasm/Fayl yuklash inputi uchun maxsus chiroyli stil */
+        form p input[type="file"] {
+            padding: 0.5rem;
+            background-color: #f9fafb; /* gray-50 */
+            border-style: dashed;
+            border-width: 2px;
+            cursor: pointer;
+        }
+        form p input[type="file"]::file-selector-button {
+            border: none;
+            background-color: #e0e7ff; /* indigo-100 */
+            color: #4f46e5; /* indigo-600 */
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-right: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        form p input[type="file"]::file-selector-button:hover {
+            background-color: #c7d2fe; /* indigo-200 */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4 md:p-8 font-sans">
+
+    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 max-w-xl w-full">
+        
+        <div class="mb-6 flex items-center gap-3">
+            <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Mahsulotni tahrirlash</h1>
+                <p class="text-sm text-gray-500 mt-0.5">Mavjud mahsulot ma'lumotlarini yangilash yoki o'zgartirish.</p>
+            </div>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-50 mt-6">
+                <a href="{% url 'product-list' %}" class="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm ring-1 ring-inset ring-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    Bekor qilish
+                </a>
+                <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors duration-200 cursor-pointer">
+                    Yangilash
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</body>
+</html>

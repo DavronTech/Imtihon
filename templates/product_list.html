@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotlar Boshqaruvi</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 md:p-8 font-sans">
+
+    <div class="max-w-5xl mx-auto">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Mahsulotlar</h1>
+                <p class="text-sm text-gray-500 mt-1">Katalogdagi barcha mahsulotlar ro'yxati, qidiruv va filtrlar.</p>
+            </div>
+            
+            <a href="{% url 'product-create' %}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors duration-200 cursor-pointer whitespace-nowrap">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Yangi mahsulot qo'shish
+            </a>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 mb-6">
+            <form method="GET" class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Mahsulot nomini yozing..." 
+                           class="w-full rounded-xl border border-gray-200 pl-11 pr-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all">
+                </div>
+                <button type="submit" class="rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-gray-800 transition-colors duration-200 cursor-pointer">
+                    Qidirish
+                </button>
+            </form>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50/75 border-b border-gray-100 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            <th class="px-6 py-4">Mahsulot nomi</th>
+                            <th class="px-6 py-4">Kategoriya</th>
+                            <th class="px-6 py-4">Narxi</th>
+                            <th class="px-6 py-4 text-right">Batafsil</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 text-sm">
+                        {% for product in products %}
+                        <tr class="hover:bg-gray-50/50 transition-colors duration-150">
+                            <td class="px-6 py-4 font-medium text-gray-950">
+                                <a href="{% url 'product-detail' product.id %}" class="hover:text-indigo-600 transition-colors">
+                                    {{ product.name }}
+                                </a>
+                            </td>
+                            <td class="px-6 py-4 text-gray-600">
+                                <span class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
+                                    {{ product.category }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 font-semibold text-gray-900">
+                                ${{ product.price }}
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <a href="{% url 'product-detail' product.id %}" class="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-900 transition-colors">
+                                    Ko'rish
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="px-6 py-16 text-center text-gray-400">
+                                <svg class="mx-auto h-12 w-12 text-gray-300 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                                <p class="text-base font-medium text-gray-500">Hech qanday mahsulot topilmadi</p>
+                                {% if request.GET.q %}
+                                    <p class="text-xs text-gray-400 mt-1">"{{ request.GET.q }}" so'rovi bo'yicha hech narsa chiqmadi.</p>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

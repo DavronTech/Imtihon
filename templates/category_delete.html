@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategoriyani o'chirish</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4 font-sans">
+
+    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 max-w-md w-full text-center">
+        
+        <div class="mx-auto flex items-center justify-center h-14 w-14 rounded-full bg-red-50 mb-5">
+            <svg class="h-7 w-7 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+        </div>
+
+        <h1 class="text-xl font-bold text-gray-900 mb-2">Kategoriyani o'chirib tashlash</h1>
+        
+        <p class="text-sm text-gray-500 mb-6 px-2">
+            Haqiqatdan ham <span class="font-semibold text-gray-900">"{{ category.name }}"</span> kategoriyasini o'chirmoqchimisiz? Bu ruknga biriktirilgan mahsulotlar ham ta'sirlanishi mumkin.
+        </p>
+
+        <div class="flex flex-col sm:flex-row-reverse gap-3">
+            <form method="POST" class="w-full sm:w-auto flex-1">
+                {% csrf_token %}
+                <button type="submit" class="w-full justify-center rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-red-500 transition-colors duration-200 cursor-pointer">
+                    Ha, o'chirilsin
+                </button>
+            </form>
+
+            <a href="{% url 'category-list' %}" class="w-full sm:w-auto flex-1 inline-flex justify-center items-center rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm ring-1 ring-inset ring-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                Bekor qilish
+            </a>
+        </div>
+        
+    </div>
+
+</body>
+</html>
